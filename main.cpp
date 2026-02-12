@@ -18,19 +18,18 @@ int main() {
 
     cout << "Swapping...\n";
     int sum = swap(xPtr, yPtr);
-    cout << "x = " << xPtr << " | y = " << yPtr << endl;
+    cout << "x = " << *xPtr << " | y = " << *yPtr << endl;
     cout << "sum = " << sum << endl;
     return 0;
 }
 
 /**
- * @brief - Will swap the values of a and b, then return their sum by using their
- *          pointer references
- * @return 
+ * @brief Will swap the pointer values of a and b, then 
+ * @return - d
 */
 int swap(int *a, int *b) {
-    int temp = a;
-    a = b;
-    b = temp;
-    return a + b;
+    int temp = *a;
+    *a = *b;
+    *b = temp;
+    return *a + *b;
 }
